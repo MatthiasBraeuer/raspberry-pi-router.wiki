@@ -29,4 +29,13 @@ Instructions how to set up a Wifi hotspot on Raspberry Pi can be found [here](ht
     -> All the instructions with the `iptables` command did not work properly
     -> Replace the command `iptables` with `iptables-legacy`
 2.  Wifi hotspot is activated
+
+# 2019-10-14
+## Install Radvd
+The Radvd is responsible for assigning a global IPv6 address to all the micr controllers in the 6LoWPAN network.
+
+Instructions how to setup radvd can be found [here](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Setup-native-6LoWPAN-router-using-Raspbian-and-RADVD)
+
+**NOTE**: You can check if a global IPv6 address was assigned by flashing the micro controller with an example that builds the `ifconfig` module (e.g. RIOT/examples/gnrc_networking/), and executing `ifconfig`. There you should see a gobal IPv6 address that is within the network you set in the `radvd.conf`.
+If you cannot ping this address from the Raspberry Pi and the global IPv6 address output of the micro controller shows a `TNT` flag, you should add `CFLAGS += -DGNRC_IPV6_NIB_CONF_SLAAC=1` to the Makefile of your program.
  
