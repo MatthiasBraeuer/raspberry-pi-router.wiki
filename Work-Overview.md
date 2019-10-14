@@ -1,2 +1,32 @@
 # Description
 This wiki page describes the steps I have done in this project.
+
+# 2019-09-30
+## Install Raspbian and WPAN Tools 
+I followed the instructions [here](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Create-a-generic-Raspbian-image-with-6LoWPAN-support) to install *Raspbian* and the *WPAN Tools* on the Raspberry Pi.
+
+## Install Systemd lowpan
+I followed the instructions [here](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Spice-up-Raspbian-for-the-IoT#systemd-lowpan) to install *Systemd lowpan*. 
+
+# 2019-10-07
+## Ping Openlabs (AT86RF233) from Raspberry Pi
+To test whether the 6LoWPAN interface is set up correctly I tried to ping the Openlabs (AT86RF233) micro controller from the Raspberry Pi.
+
+1.  I executed one of the examples of RIOT on the micro controller, that loads the *ping* and *ifconfig* modules.
+2.  I got the IP address by executing `ifconfig` on the micro controller.
+3.  I tried to ping the micro controller from the Raspberry Pi by using the IP address -> Ping failed
+    -> Turned out to be an issue in the Linux kernel on Raspbian since at least version **4.14.y**.
+4. Downgraded to kernel version **4.9.y** (see https://github.com/RIOT-Makers/wpan-raspbian/wiki/Create-a-generic-Raspbian-image-with-6LoWPAN-support#latest-notes-and-known-issues)
+   -> Ping worked without any further adjustments.
+
+# 2019-10-13
+## Setup WIFI Hotspot on Raspberry Pi
+The Wifi hotspot is needed to connect devices via Wifi to the Raspberry Pi and route packages to the specific micro controller via 6LoWPAN.
+
+Instructions how to set up a Wifi hotspot on Raspberry Pi can be found [here](https://www.raspberrypi.org/documentation/configuration/wireless/access-point.md).
+
+1.  I followed the first part (*Setting up a Raspberry Pi as an access point in a standalone network (NAT)*) of the instructions
+    -> All the instructions with the `iptables` command did not work properly
+    -> Replace the command `iptables` with `iptables-legacy`
+2.  Wifi hotspot is activated
+ 
