@@ -59,4 +59,23 @@ to `/etc/radvd.conf` (If you use this, the ip addresses might need to be adjuste
 # 2019-10-16
 ## Enable Radvd on startup
 To enable Radvd on startup I enabled the Radvd service with `sudo systemctl enable radvd.service`.
- 
+
+# 2019-11-11
+```
+// TODO
+```
+
+## Install Aiocoap
+1.  Install python pip3 via `sudo apt-get install python3-pip`
+2.  Clone aiocoap via `git clone https://github.com/chrysn/aiocoap`
+3.  Install aiocoap via `cd aiocoap && pip3 install --upgrade ".[all]"`
+
+## Install Node-RED
+1.  Install Nodejs via `sudo apt-get install nodejs`
+2.  Install npm via `sudo apt-get install npm`
+3.  Install Node-RED via `sudo npm install -g --unsafe-perm node-red`
+4.  Install coap support package via `npm install node-red-contrib-coap` (**Note**: Change into the Node-RED home directory first e.g. `~/.node-red`)
+
+## Setup Node-RED
+1.  Execute `node-red-pi` to start the node-RED server
+2.  Access the server in your browser via `http://<hostname>:1880` (you can get your hostname via `hostname -I`)
