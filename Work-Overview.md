@@ -46,7 +46,7 @@ interface wlan0
     AdvSendAdvert on;    
     AdvSourceLLAddress on;
 
-    prefix fd51:42f8:caae:d92e::/64
+    prefix fd51:42f8:caae:d922::/64
     {
         AdvOnLink on;
         AdvAutonomous on;
@@ -56,7 +56,7 @@ interface wlan0
 ```
 to `/etc/radvd.conf` (If you use this, the ip addresses might need to be adjusted)
 
-**Note**: Execute `sudo ip addr add fd51:42f8:caae:d92e::1/64 dev wlan0` (IPv6 must have the same prefix as in `wlan0` section of radvd.conf), so that the Raspberry Pi will have a global IPv6 address on wlan0 interface. 
+**Note**: Execute `sudo ip addr add fd51:42f8:caae:d922::1/64 dev wlan0` (IPv6 must have the same prefix as in `wlan0` section of radvd.conf), so that the Raspberry Pi will have a global IPv6 address on wlan0 interface. 
 
 # 2019-10-16
 ## Enable Radvd on startup
