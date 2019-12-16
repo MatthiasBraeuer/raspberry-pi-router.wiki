@@ -56,6 +56,8 @@ interface wlan0
 ```
 to `/etc/radvd.conf` (If you use this, the ip addresses might need to be adjusted)
 
+**Note**: Execute `sudo ip addr add fd51:42f8:caae:d92e::1 dev wlan0` (IPv6 must have the same prefix as in `wlan0` section of radvd.conf), so that the Raspberry Pi will have a global IPv6 address on wlan0 interface. 
+
 # 2019-10-16
 ## Enable Radvd on startup
 To enable Radvd on startup I enabled the Radvd service with `sudo systemctl enable radvd.service`.
